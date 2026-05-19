@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EstateHub - Login / Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0B1F3A; --navy-mid: #142D52; --navy-light: #1E3F6F;
+    --gold: #C9A84C; --gold-light: #E8C97A; --gold-pale: #F5EDD3;
+    --white: #FFFFFF; --off-white: #F8F6F1;
+    --text-dark: #0B1F3A; --text-mid: #3A4F6A; --text-muted: #7A8FA8;
+    --border: #DDE3EC; --green: #1B6B3A; --red: #B92D2D;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+  body { font-family: var(--font-body); background: var(--off-white); color: var(--text-dark); min-height: 100vh; }
+ 
+  /* NAV */
+  nav { background: var(--navy); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--white); text-decoration: none; }
+  .logo span { color: var(--gold); }
+  .nav-back { color: rgba(255,255,255,0.65); font-size: 0.875rem; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+  .nav-back:hover { color: var(--gold-light); }
+ 
+  /* LAYOUT */
+  .auth-layout { display: flex; min-height: calc(100vh - 72px); }
+ 
+  /* LEFT PANEL */
+  .auth-left {
+    width: 45%; background: var(--navy);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 7%;
+    position: relative; overflow: hidden;
+  }
+  .auth-left::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .auth-left::after {
+    content: ''; position: absolute; bottom: -80px; left: -60px;
+    width: 280px; height: 280px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.07);
+  }
+  .left-tag { display: inline-block; background: rgba(201,168,76,0.15); color: var(--gold-light); font-size: 0.72rem; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; padding: 5px 12px; border-radius: 2px; margin-bottom: 1.4rem; }
+  .left-heading { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; color: var(--white); line-height: 1.25; margin-bottom: 1.2rem; }
+  .left-heading em { color: var(--gold); font-style: italic; }
+  .left-sub { color: rgba(255,255,255,0.55); font-size: 0.92rem; font-weight: 300; line-height: 1.75; margin-bottom: 2.5rem; max-width: 340px; }
+  .left-perks { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2; }
+  .perk { display: flex; align-items: flex-start; gap: 12px; }
+  .perk-icon { width: 36px; height: 36px; border-radius: 6px; background: rgba(201,168,76,0.15); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .perk-text h4 { font-size: 0.875rem; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+  .perk-text p { font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.5; }
+  .left-stats { display: flex; gap: 2rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); position: relative; z-index: 2; }
+  .l-stat-num { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--gold); display: block; }
+  .l-stat-lbl { font-size: 0.72rem; color: rgba(255,255,255,0.42); }
+ 
+  /* RIGHT PANEL */
+  .auth-right { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 6%; }
+  .auth-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 36px 38px; width: 100%; max-width: 440px; }
+ 
+  /* TABS */
+  .auth-tabs { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 28px; }
+  .auth-tab { flex: 1; padding: 11px; border: none; background: var(--white); font-family: var(--font-body); font-size: 0.875rem; font-weight: 500; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+  .auth-tab.active { background: var(--navy); color: var(--white); }
+ 
+  /* ROLE SELECT */
+  .role-row { display: flex; gap: 8px; margin-bottom: 20px; }
+  .role-btn { flex: 1; padding: 10px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--white); font-family: var(--font-body); font-size: 0.8rem; font-weight: 500; color: var(--text-mid); cursor: pointer; text-align: center; transition: all 0.2s; }
+  .role-btn.active { border-color: var(--gold); background: var(--gold-pale); color: var(--navy); }
+  .role-icon { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+ 
+  /* FORM */
+  .form-row { display: flex; gap: 10px; }
+  .form-row .form-group { flex: 1; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-mid); margin-bottom: 5px; letter-spacing: 0.3px; }
+  .form-input { width: 100%; padding: 10px 13px; border: 1px solid var(--border); border-radius: 5px; font-family: var(--font-body); font-size: 0.875rem; color: var(--text-dark); background: var(--off-white); outline: none; transition: border-color 0.2s, background 0.2s; }
+  .form-input:focus { border-color: var(--gold); background: var(--white); }
+  .form-input.error { border-color: var(--red); }
+  .input-wrap { position: relative; }
+  .input-wrap .form-input { padding-right: 40px; }
+  .input-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; cursor: pointer; color: var(--text-muted); user-select: none; }
+ 
+  /* PASSWORD STRENGTH */
+  .strength-bar { display: flex; gap: 4px; margin-top: 6px; }
+  .s-seg { height: 3px; flex: 1; border-radius: 2px; background: var(--border); transition: background 0.3s; }
+  .s-weak .s-seg:nth-child(1) { background: var(--red); }
+  .s-fair .s-seg:nth-child(1), .s-fair .s-seg:nth-child(2) { background: var(--gold); }
+  .s-good .s-seg:nth-child(1), .s-good .s-seg:nth-child(2), .s-good .s-seg:nth-child(3) { background: #2e8b57; }
+  .s-strong .s-seg { background: var(--green); }
+  .strength-lbl { font-size: 0.7rem; color: var(--text-muted); margin-top: 3px; }
+ 
+  .forgot { font-size: 0.78rem; color: var(--navy-light); text-decoration: none; float: right; margin-top: -10px; margin-bottom: 14px; display: block; }
+  .forgot:hover { text-decoration: underline; }
+ 
+  .terms-line { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; }
+  .terms-line a { color: var(--navy-light); }
+ 
+  .submit-btn { width: 100%; padding: 12px; background: var(--gold); color: var(--navy); border: none; border-radius: 5px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: background 0.2s; margin-bottom: 16px; }
+  .submit-btn:hover { background: var(--gold-light); }
+ 
+  .divider { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .divider span { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+  .divider hr { flex: 1; border: none; border-top: 1px solid var(--border); }
+ 
+  .social-row { display: flex; gap: 10px; margin-bottom: 20px; }
+  .social-btn { flex: 1; padding: 9px; border: 1px solid var(--border); border-radius: 5px; background: var(--white); font-family: var(--font-body); font-size: 0.82rem; font-weight: 500; color: var(--text-mid); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; transition: all 0.2s; }
+  .social-btn:hover { border-color: var(--navy); color: var(--navy); }
+ 
+  .switch-line { text-align: center; font-size: 0.82rem; color: var(--text-muted); }
+  .switch-line a { color: var(--navy-light); font-weight: 600; text-decoration: none; cursor: pointer; }
+  .switch-line a:hover { text-decoration: underline; }
+ 
+  /* SUCCESS STATE */
+  .success-state { display: none; text-align: center; padding: 20px 0; }
+  .success-icon { font-size: 3rem; margin-bottom: 14px; display: block; }
+  .success-state h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+  .success-state p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 20px; }
+  .go-dashboard { display: inline-block; background: var(--navy); color: var(--white); padding: 11px 28px; border-radius: 5px; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+  .go-dashboard:hover { background: var(--navy-light); }
+ 
+  @media (max-width: 860px) {
+    .auth-left { display: none; }
+    .auth-right { padding: 32px 5%; }
+  }
+</style>
+</head>
+<body>
+ 
+<nav>
+  <a class="logo" href="estatehub.html">Estate<span>Hub</span></a>
+  <a class="nav-back" href="estatehub.html">← Back to Home</a>
+</nav>
+ 
+<div class="auth-layout">
+ 
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div style="position:relative;z-index:2;">
+      <div class="left-tag">Join EstateHub</div>
+      <h2 class="left-heading">Your <em>dream property</em><br/>is one step away.</h2>
+      <p class="left-sub">Create a free account to save listings, contact owners directly, and manage your property journey - all in one place.</p>
+      <div class="left-perks">
+        <div class="perk">
+          <div class="perk-icon">🔖</div>
+          <div class="perk-text"><h4>Save & Compare</h4><p>Bookmark properties and compare them side-by-side at any time.</p></div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">📩</div>
+          <div class="perk-text"><h4>Direct Contact</h4><p>Message or call owners and agents without any brokerage fees.</p></div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">🏠</div>
+          <div class="perk-text"><h4>List Your Property</h4><p>Post unlimited listings for free and reach thousands of buyers.</p></div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">🔔</div>
+          <div class="perk-text"><h4>Smart Alerts</h4><p>Get notified instantly when a property matching your criteria is listed.</p></div>
+        </div>
+      </div>
+      <div class="left-stats">
+        <div><span class="l-stat-num">12K+</span><span class="l-stat-lbl">Active Listings</span></div>
+        <div><span class="l-stat-num">8.2K+</span><span class="l-stat-lbl">Verified Sellers</span></div>
+        <div><span class="l-stat-num">Free</span><span class="l-stat-lbl">Always</span></div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-card">
+ 
+      <!-- TABS -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="registerTab" onclick="switchTab('register')">Create Account</button>
+      </div>
+ 
+      <!-- SUCCESS STATE -->
+      <div class="success-state" id="successState">
+        <span class="success-icon">🎉</span>
+        <h3>Welcome to EstateHub!</h3>
+        <p>Your account has been created successfully.<br/>Redirecting you to your dashboard...</p>
+        <a class="go-dashboard" href="estatehub-dashboard.html">Go to Dashboard →</a>
+      </div>
+ 
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div class="social-row">
+          <button class="social-btn" onclick="showToast('Connecting to Google...')">🌐 Google</button>
+          <button class="social-btn" onclick="showToast('Connecting to Facebook...')">📘 Facebook</button>
+        </div>
+        <div class="divider"><hr /><span>or sign in with email</span><hr /></div>
+ 
+        <div class="form-group">
+          <label>Email Address</label>
+          <input class="form-input" type="email" placeholder="you@example.com" id="loginEmail" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input class="form-input" type="password" placeholder="Enter your password" id="loginPass" />
+            <span class="input-icon" onclick="togglePass('loginPass', this)">👁</span>
+          </div>
+        </div>
+        <a class="forgot" href="#">Forgot password?</a>
+ 
+        <button class="submit-btn" onclick="handleLogin()">Sign In →</button>
+        <div class="switch-line">Don't have an account? <a onclick="switchTab('register')">Create one free</a></div>
+      </div>
+ 
+      <!-- REGISTER FORM -->
+      <div id="registerForm" style="display:none;">
+        <div class="form-group">
+          <label>I am a</label>
+          <div class="role-row">
+            <button class="role-btn active" onclick="setRole(this)"><span class="role-icon">🔍</span>Buyer / Renter</button>
+            <button class="role-btn" onclick="setRole(this)"><span class="role-icon">🏠</span>Owner / Seller</button>
+            <button class="role-btn" onclick="setRole(this)"><span class="role-icon">🤝</span>Agent</button>
+          </div>
+        </div>
+ 
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input class="form-input" type="text" placeholder="Rahul" id="fName" /></div>
+          <div class="form-group"><label>Last Name</label><input class="form-input" type="text" placeholder="Kapoor" id="lName" /></div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input class="form-input" type="email" placeholder="you@example.com" id="regEmail" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input class="form-input" type="tel" placeholder="+91 98765 43210" id="regPhone" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input class="form-input" type="password" placeholder="Create a strong password" id="regPass" oninput="checkStrength(this.value)" />
+            <span class="input-icon" onclick="togglePass('regPass', this)">👁</span>
+          </div>
+          <div class="strength-bar" id="strengthBar">
+            <div class="s-seg"></div><div class="s-seg"></div><div class="s-seg"></div><div class="s-seg"></div>
+          </div>
+          <div class="strength-lbl" id="strengthLbl">Enter a password</div>
+        </div>
+ 
+        <div class="terms-line">By creating an account you agree to EstateHub's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</div>
+        <button class="submit-btn" onclick="handleRegister()">Create My Account →</button>
+        <div class="switch-line">Already have an account? <a onclick="switchTab('login')">Sign in</a></div>
+      </div>
+ 
+    </div>
+  </div>
+</div>
+ 
+<div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--white);padding:10px 22px;border-radius:6px;font-size:0.85rem;font-weight:500;opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:999;white-space:nowrap;" id="toast"></div>
+ 
+<script>
+  function switchTab(tab) {
+    document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+    document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+    document.getElementById('registerTab').classList.toggle('active', tab === 'register');
+    document.getElementById('successState').style.display = 'none';
+  }
+ 
+  function setRole(el) {
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+ 
+  function togglePass(id, icon) {
+    const inp = document.getElementById(id);
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    icon.textContent = inp.type === 'password' ? '👁' : '🔒';
+  }
+ 
+  function checkStrength(val) {
+    const bar = document.getElementById('strengthBar');
+    const lbl = document.getElementById('strengthLbl');
+    bar.className = 'strength-bar';
+    if (!val) { lbl.textContent = 'Enter a password'; return; }
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+    const levels = ['s-weak','s-fair','s-good','s-strong'];
+    const labels = ['Weak','Fair','Good','Strong'];
+    bar.classList.add(levels[score - 1] || '');
+    lbl.textContent = labels[score - 1] || 'Too short';
+  }
+ 
+  function handleLogin() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    if (!email || !pass) { showToast('Please fill in all fields'); return; }
+    showToast('Signing you in...');
+    setTimeout(() => { window.location.href = 'estatehub-dashboard.html'; }, 1200);
+  }
+ 
+  function handleRegister() {
+    const fname = document.getElementById('fName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const pass = document.getElementById('regPass').value;
+    if (!fname || !email || !pass) { showToast('Please fill in all required fields'); return; }
+    if (pass.length < 6) { showToast('Password must be at least 6 characters'); return; }
+    document.getElementById('registerForm').style.display = 'none';
+    document.getElementById('successState').style.display = 'block';
+  }
+ 
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.style.opacity = '1';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.style.opacity = '0', 2800);
+  }
+</script>
+</body>
+</html>
+ 

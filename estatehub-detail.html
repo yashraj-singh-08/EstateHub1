@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EstateHub — 3 BHK Premium Apartment, Vijay Nagar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0B1F3A; --navy-mid: #142D52; --navy-light: #1E3F6F;
+    --gold: #C9A84C; --gold-light: #E8C97A; --gold-pale: #F5EDD3;
+    --white: #FFFFFF; --off-white: #F8F6F1;
+    --text-dark: #0B1F3A; --text-mid: #3A4F6A; --text-muted: #7A8FA8;
+    --border: #DDE3EC; --green: #1B6B3A;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+  body { font-family: var(--font-body); background: var(--off-white); color: var(--text-dark); line-height: 1.6; }
+ 
+  /* NAV */
+  nav { background: var(--navy); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 72px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--white); text-decoration: none; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta { background: var(--gold); color: var(--navy); border: none; padding: 10px 22px; border-radius: 4px; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+ 
+  /* BREADCRUMB */
+  .breadcrumb { padding: 14px 5%; font-size: 0.8rem; color: var(--text-muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .breadcrumb a { color: var(--text-muted); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--navy); }
+  .breadcrumb span { color: var(--text-dark); font-weight: 500; }
+ 
+  /* GALLERY */
+  .gallery-wrap { padding: 0 5% 0; }
+  .gallery-main { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 280px 180px; gap: 8px; border-radius: 10px; overflow: hidden; }
+  .gallery-main .g-big { grid-row: 1 / 3; }
+  .g-slot { position: relative; overflow: hidden; cursor: pointer; }
+  .g-slot:hover .g-overlay { opacity: 1; }
+  .g-img { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 3rem; opacity: 0.55; transition: transform 0.3s; }
+  .g-slot:hover .g-img { transform: scale(1.04); }
+  .g-img-1 { background: linear-gradient(145deg,#b8cde0,#7a9fbf); }
+  .g-img-2 { background: linear-gradient(145deg,#c5c8d8,#8a90b8); }
+  .g-img-3 { background: linear-gradient(145deg,#c8d4b8,#8aaa78); }
+  .g-img-4 { background: linear-gradient(145deg,#d4c8b8,#b09070); }
+  .g-img-5 { background: linear-gradient(145deg,#c4b8d4,#9080b0); }
+  .g-overlay { position: absolute; inset: 0; background: rgba(11,31,58,0.22); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; }
+  .g-overlay span { background: rgba(255,255,255,0.9); color: var(--navy); font-size: 0.78rem; font-weight: 600; padding: 6px 14px; border-radius: 4px; }
+  .gallery-more { position: absolute; bottom: 12px; right: 12px; background: rgba(11,31,58,0.82); color: var(--white); font-size: 0.78rem; font-weight: 600; padding: 5px 12px; border-radius: 4px; pointer-events: none; }
+ 
+  /* THUMBNAILS */
+  .thumb-row { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .thumb { width: 80px; min-width: 80px; height: 56px; border-radius: 5px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; opacity: 0.7; transition: all 0.2s; }
+  .thumb:hover, .thumb.active { border-color: var(--gold); opacity: 1; }
+  .thumb-img { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+ 
+  /* DETAIL LAYOUT */
+  .detail-layout { display: flex; gap: 28px; padding: 28px 5% 60px; align-items: flex-start; }
+  .detail-main { flex: 1; min-width: 0; }
+  .detail-sidebar { width: 320px; min-width: 320px; position: sticky; top: 88px; }
+ 
+  /* HEADER BLOCK */
+  .prop-header { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 24px 26px; margin-bottom: 20px; }
+  .prop-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 3px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; }
+  .b-sale { background: var(--navy); color: var(--white); }
+  .b-verified { background: var(--green); color: var(--white); }
+  .b-rera { background: var(--gold-pale); color: var(--navy); border: 1px solid var(--gold); }
+  .prop-title { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; color: var(--text-dark); line-height: 1.25; margin-bottom: 8px; }
+  .prop-loc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
+  .prop-price-row { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .prop-price { font-family: var(--font-display); font-size: 2.1rem; font-weight: 700; color: var(--navy); }
+  .prop-price sup { font-size: 1rem; font-family: var(--font-body); vertical-align: super; }
+  .price-psf { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary { background: var(--navy); color: var(--white); border: none; padding: 10px 22px; border-radius: 4px; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-outline { background: var(--white); color: var(--navy); border: 1px solid var(--navy); padding: 10px 18px; border-radius: 4px; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .btn-outline:hover { background: var(--navy); color: var(--white); }
+  .btn-gold { background: var(--gold); color: var(--navy); border: none; padding: 10px 20px; border-radius: 4px; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .btn-gold:hover { background: var(--gold-light); }
+ 
+  /* SECTION CARDS */
+  .sec-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 22px 26px; margin-bottom: 20px; }
+  .sec-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-dark); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+ 
+  /* KEY SPECS GRID */
+  .specs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
+  .spec-item { background: var(--off-white); border-radius: 6px; padding: 12px 14px; }
+  .spec-icon { font-size: 1.2rem; margin-bottom: 4px; }
+  .spec-val { font-size: 1rem; font-weight: 600; color: var(--text-dark); }
+  .spec-lbl { font-size: 0.73rem; color: var(--text-muted); margin-top: 1px; }
+ 
+  /* OVERVIEW TABLE */
+  .overview-table { width: 100%; border-collapse: collapse; }
+  .overview-table tr { border-bottom: 1px solid var(--border); }
+  .overview-table tr:last-child { border-bottom: none; }
+  .overview-table td { padding: 9px 0; font-size: 0.875rem; }
+  .overview-table td:first-child { color: var(--text-muted); width: 48%; }
+  .overview-table td:last-child { font-weight: 500; color: var(--text-dark); }
+ 
+  /* DESCRIPTION */
+  .description p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 10px; }
+  .read-more { color: var(--navy-light); font-size: 0.85rem; font-weight: 500; background: none; border: none; cursor: pointer; font-family: var(--font-body); padding: 0; }
+ 
+  /* AMENITIES */
+  .amenities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+  .amenity-item { display: flex; align-items: center; gap: 8px; font-size: 0.83rem; color: var(--text-mid); background: var(--off-white); padding: 9px 12px; border-radius: 5px; }
+  .amenity-item span:first-child { font-size: 1rem; }
+ 
+  /* MAP */
+  .map-container { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); height: 300px; background: linear-gradient(145deg, #c8d8e8, #a8c0d8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .map-container p { color: var(--navy); font-weight: 600; font-size: 0.95rem; }
+  .map-container small { color: var(--text-mid); font-size: 0.78rem; text-align: center; max-width: 280px; }
+  .nearby-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .nearby-item { display: flex; align-items: center; gap: 10px; background: var(--off-white); padding: 10px 12px; border-radius: 6px; }
+  .nearby-icon { font-size: 1.2rem; }
+  .nearby-name { font-size: 0.82rem; font-weight: 500; color: var(--text-dark); }
+  .nearby-dist { font-size: 0.73rem; color: var(--text-muted); }
+ 
+  /* SIMILAR */
+  .similar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .sim-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+  .sim-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(11,31,58,0.1); }
+  .sim-img { height: 130px; display: flex; align-items: center; justify-content: center; font-size: 2rem; opacity: 0.5; }
+  .si-1 { background: linear-gradient(145deg,#b8cde0,#8aafc9); }
+  .si-2 { background: linear-gradient(145deg,#c5d0b8,#8aa07a); }
+  .si-3 { background: linear-gradient(145deg,#d4c5b8,#b89a80); }
+  .sim-body { padding: 12px 14px; }
+  .sim-price { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+  .sim-title { font-size: 0.82rem; color: var(--text-dark); margin: 2px 0; font-weight: 500; }
+  .sim-loc { font-size: 0.76rem; color: var(--text-muted); }
+ 
+  /* ---- RIGHT SIDEBAR ---- */
+  /* CONTACT CARD */
+  .contact-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+  .contact-header { background: var(--navy); padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
+  .agent-av { width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 700; flex-shrink: 0; }
+  .agent-meta { flex: 1; }
+  .agent-name { font-size: 0.95rem; font-weight: 600; color: var(--white); }
+  .agent-role { font-size: 0.75rem; color: rgba(255,255,255,0.55); }
+  .agent-rating { font-size: 0.75rem; color: var(--gold-light); margin-top: 2px; }
+  .contact-body { padding: 18px 20px; }
+  .form-field { width: 100%; margin-bottom: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 4px; font-family: var(--font-body); font-size: 0.875rem; color: var(--text-dark); outline: none; background: var(--off-white); transition: border-color 0.2s; }
+  .form-field:focus { border-color: var(--gold); background: var(--white); }
+  textarea.form-field { resize: vertical; min-height: 80px; }
+  .submit-btn { width: 100%; padding: 11px; background: var(--gold); color: var(--navy); border: none; border-radius: 4px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: background 0.2s; margin-bottom: 10px; }
+  .submit-btn:hover { background: var(--gold-light); }
+  .call-btn { width: 100%; padding: 10px; background: var(--white); color: var(--navy); border: 1px solid var(--navy); border-radius: 4px; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .call-btn:hover { background: var(--navy); color: var(--white); }
+ 
+  /* EMI CALCULATOR */
+  .emi-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+  .emi-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .emi-field-lbl { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; margin-top: 10px; display: flex; justify-content: space-between; }
+  .emi-field-lbl span { color: var(--navy); font-weight: 700; font-size: 0.8rem; letter-spacing: 0; text-transform: none; }
+  input[type=range].emi-range { width: 100%; accent-color: var(--navy); margin: 0; }
+  .emi-result { background: var(--navy); border-radius: 6px; padding: 16px; margin-top: 16px; text-align: center; }
+  .emi-monthly { font-family: var(--font-display); font-size: 1.65rem; font-weight: 700; color: var(--gold); }
+  .emi-label { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-top: 2px; }
+  .emi-breakdown { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .emi-b-item { text-align: center; }
+  .emi-b-val { font-size: 0.85rem; font-weight: 600; color: var(--white); }
+  .emi-b-lbl { font-size: 0.68rem; color: rgba(255,255,255,0.45); }
+ 
+  /* SHARE CARD */
+  .share-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; }
+  .share-title { font-size: 0.82rem; font-weight: 600; color: var(--text-mid); margin-bottom: 10px; }
+  .share-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .share-btn { flex: 1; min-width: 60px; padding: 7px 10px; border-radius: 4px; border: 1px solid var(--border); background: var(--white); font-family: var(--font-body); font-size: 0.78rem; font-weight: 500; color: var(--text-mid); cursor: pointer; text-align: center; transition: all 0.2s; }
+  .share-btn:hover { border-color: var(--navy); color: var(--navy); }
+ 
+  /* TOAST */
+  .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--navy); color: var(--white); padding: 12px 24px; border-radius: 6px; font-size: 0.875rem; font-weight: 500; z-index: 999; transition: transform 0.35s ease; pointer-events: none; white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+ 
+  @media (max-width: 960px) {
+    .detail-layout { flex-direction: column; }
+    .detail-sidebar { width: 100%; min-width: 0; position: static; }
+    .gallery-main { grid-template-columns: 1fr; grid-template-rows: 240px 120px 120px; }
+    .gallery-main .g-big { grid-row: 1; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <a class="logo" href="estatehub.html">Estate<span>Hub</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Buy</a></li><li><a href="#">Rent</a></li>
+    <li><a href="#">Sell</a></li><li><a href="#">Commercial</a></li>
+  </ul>
+  <button class="nav-cta">List Property</button>
+</nav>
+ 
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="estatehub.html">Home</a> ›
+  <a href="estatehub-listings.html">Properties</a> ›
+  <a href="#">Indore</a> ›
+  <span>3 BHK Apartment, Vijay Nagar</span>
+</div>
+ 
+<!-- GALLERY -->
+<div class="gallery-wrap">
+  <div class="gallery-main">
+    <div class="g-slot g-big">
+      <div class="g-img g-img-1">🏙️</div>
+      <div class="g-overlay"><span>View Photo</span></div>
+    </div>
+    <div class="g-slot">
+      <div class="g-img g-img-2">🛋️</div>
+      <div class="g-overlay"><span>Living Room</span></div>
+    </div>
+    <div class="g-slot" style="position:relative;">
+      <div class="g-img g-img-3">🛏️</div>
+      <div class="g-overlay"><span>Master Bedroom</span></div>
+      <div class="gallery-more">+8 Photos</div>
+    </div>
+  </div>
+  <div class="thumb-row">
+    <div class="thumb active"><div class="thumb-img g-img-1">🏙️</div></div>
+    <div class="thumb"><div class="thumb-img g-img-2">🛋️</div></div>
+    <div class="thumb"><div class="thumb-img g-img-3">🛏️</div></div>
+    <div class="thumb"><div class="thumb-img g-img-4">🍳</div></div>
+    <div class="thumb"><div class="thumb-img g-img-5">🚿</div></div>
+    <div class="thumb"><div class="thumb-img g-img-1">🌇</div></div>
+    <div class="thumb"><div class="thumb-img g-img-2">🏊</div></div>
+    <div class="thumb"><div class="thumb-img g-img-3">🅿️</div></div>
+  </div>
+</div>
+ 
+<!-- DETAIL LAYOUT -->
+<div class="detail-layout">
+ 
+  <!-- MAIN COLUMN -->
+  <div class="detail-main">
+ 
+    <!-- PROP HEADER -->
+    <div class="prop-header">
+      <div class="prop-badges">
+        <span class="badge b-sale">For Sale</span>
+        <span class="badge b-verified">✔ Verified</span>
+        <span class="badge b-rera">RERA: MP/07/2024/001234</span>
+      </div>
+      <h1 class="prop-title">3 BHK Premium Apartment<br/>in Vijay Nagar, Indore</h1>
+      <div class="prop-loc">📍 Plot No. 22, Shalimar Township, Vijay Nagar, Indore, MP — 452010</div>
+      <div class="prop-price-row">
+        <div>
+          <div class="prop-price"><sup>₹</sup>1.25 Cr</div>
+          <div class="price-psf">₹8,620 / sq.ft &nbsp;·&nbsp; EMI from ₹89,200/mo</div>
+        </div>
+        <div class="action-row">
+          <button class="btn-gold" onclick="scrollTo('#inquiryForm')">📩 Send Inquiry</button>
+          <button class="btn-outline" onclick="showToast('Added to favourites ♥')">♡ Save</button>
+          <button class="btn-outline" onclick="showToast('Link copied to clipboard!')">↗ Share</button>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- KEY SPECS -->
+    <div class="sec-card">
+      <div class="sec-title">Key Specifications</div>
+      <div class="specs-grid">
+        <div class="spec-item"><div class="spec-icon">🛏️</div><div class="spec-val">3</div><div class="spec-lbl">Bedrooms</div></div>
+        <div class="spec-item"><div class="spec-icon">🚿</div><div class="spec-val">2</div><div class="spec-lbl">Bathrooms</div></div>
+        <div class="spec-item"><div class="spec-icon">📐</div><div class="spec-val">1,450</div><div class="spec-lbl">Carpet Area (sq.ft)</div></div>
+        <div class="spec-item"><div class="spec-icon">🏢</div><div class="spec-val">7th</div><div class="spec-lbl">Floor</div></div>
+        <div class="spec-item"><div class="spec-icon">🅿️</div><div class="spec-val">1</div><div class="spec-lbl">Covered Parking</div></div>
+        <div class="spec-item"><div class="spec-icon">📅</div><div class="spec-val">Ready</div><div class="spec-lbl">Possession</div></div>
+        <div class="spec-item"><div class="spec-icon">🧭</div><div class="spec-val">East</div><div class="spec-lbl">Facing</div></div>
+        <div class="spec-item"><div class="spec-icon">🏗️</div><div class="spec-val">2019</div><div class="spec-lbl">Built Year</div></div>
+      </div>
+    </div>
+ 
+    <!-- OVERVIEW -->
+    <div class="sec-card">
+      <div class="sec-title">Property Overview</div>
+      <table class="overview-table">
+        <tr><td>Property ID</td><td>EH-IND-002241</td></tr>
+        <tr><td>Property Type</td><td>Apartment / Flat</td></tr>
+        <tr><td>Transaction Type</td><td>New Property</td></tr>
+        <tr><td>Super Built-up Area</td><td>1,780 sq.ft</td></tr>
+        <tr><td>Carpet Area</td><td>1,450 sq.ft</td></tr>
+        <tr><td>Price per sq.ft</td><td>₹8,620</td></tr>
+        <tr><td>Total Floors in Building</td><td>14</td></tr>
+        <tr><td>Furnishing Status</td><td>Semi-Furnished</td></tr>
+        <tr><td>Overlooking</td><td>Garden, Road</td></tr>
+        <tr><td>Water Supply</td><td>24/7 Municipal + Borewell</td></tr>
+        <tr><td>Power Backup</td><td>Full Backup Available</td></tr>
+        <tr><td>Listed By</td><td>Owner</td></tr>
+      </table>
+    </div>
+ 
+    <!-- DESCRIPTION -->
+    <div class="sec-card">
+      <div class="sec-title">About This Property</div>
+      <div class="description">
+        <p>This spacious 3 BHK apartment is located in the prime residential neighbourhood of Vijay Nagar — one of Indore's most sought-after localities. The apartment is on the 7th floor of a well-maintained 14-storey building with a dedicated lift, 24/7 security, and power backup.</p>
+        <p id="moreText" style="display:none;">The interiors are semi-furnished with modular kitchen, wardrobes in all three bedrooms, and premium vitrified tiles throughout. The master bedroom opens onto a private balcony with a beautiful view of the Residency Colony green belt. The complex also offers a rooftop clubhouse, swimming pool, and children's play area.</p>
+        <button class="read-more" id="readMoreBtn" onclick="toggleReadMore()">Read more ▾</button>
+      </div>
+    </div>
+ 
+    <!-- AMENITIES -->
+    <div class="sec-card">
+      <div class="sec-title">Amenities</div>
+      <div class="amenities-grid">
+        <div class="amenity-item"><span>🅿️</span> Covered Parking</div>
+        <div class="amenity-item"><span>🏊</span> Swimming Pool</div>
+        <div class="amenity-item"><span>🏋️</span> Gym & Fitness</div>
+        <div class="amenity-item"><span>🔒</span> 24/7 Security</div>
+        <div class="amenity-item"><span>🛗</span> High-Speed Lift</div>
+        <div class="amenity-item"><span>⚡</span> Power Backup</div>
+        <div class="amenity-item"><span>🌿</span> Landscaped Garden</div>
+        <div class="amenity-item"><span>🎭</span> Clubhouse</div>
+        <div class="amenity-item"><span>🧒</span> Children's Play Area</div>
+        <div class="amenity-item"><span>🐾</span> Pet Friendly</div>
+        <div class="amenity-item"><span>📶</span> Broadband Ready</div>
+        <div class="amenity-item"><span>🗑️</span> Waste Management</div>
+      </div>
+    </div>
+ 
+    <!-- MAP -->
+    <div class="sec-card">
+      <div class="sec-title">Location & Neighbourhood</div>
+      <div class="map-container">
+        <p>🗺 Google Maps — Vijay Nagar, Indore</p>
+        <small>Integrate Google Maps API with your API key:<br/>
+        <code style="font-size:0.72rem;background:rgba(11,31,58,0.08);padding:2px 6px;border-radius:3px;">src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY"</code></small>
+      </div>
+      <div class="nearby-grid">
+        <div class="nearby-item"><div class="nearby-icon">🏫</div><div><div class="nearby-name">Daly College</div><div class="nearby-dist">1.2 km away</div></div></div>
+        <div class="nearby-item"><div class="nearby-icon">🏥</div><div><div class="nearby-name">Bombay Hospital</div><div class="nearby-dist">0.8 km away</div></div></div>
+        <div class="nearby-item"><div class="nearby-icon">🛒</div><div><div class="nearby-name">Treasure Island Mall</div><div class="nearby-dist">1.5 km away</div></div></div>
+        <div class="nearby-item"><div class="nearby-icon">🚇</div><div><div class="nearby-name">Vijay Nagar Metro</div><div class="nearby-dist">0.5 km away</div></div></div>
+        <div class="nearby-item"><div class="nearby-icon">✈️</div><div><div class="nearby-name">Devi Ahilya Airport</div><div class="nearby-dist">8.4 km away</div></div></div>
+        <div class="nearby-item"><div class="nearby-icon">🍽️</div><div><div class="nearby-name">Restaurant Row</div><div class="nearby-dist">0.3 km away</div></div></div>
+      </div>
+    </div>
+ 
+    <!-- SIMILAR -->
+    <div class="sec-card">
+      <div class="sec-title">Similar Properties</div>
+      <div class="similar-grid">
+        <div class="sim-card">
+          <div class="sim-img si-1">🏙️</div>
+          <div class="sim-body">
+            <div class="sim-price">₹1.1 Cr</div>
+            <div class="sim-title">3 BHK Apartment</div>
+            <div class="sim-loc">📍 Scheme 54, Indore</div>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-img si-2">🏢</div>
+          <div class="sim-body">
+            <div class="sim-price">₹98 L</div>
+            <div class="sim-title">3 BHK Corner Unit</div>
+            <div class="sim-loc">📍 Rau, Indore</div>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-img si-3">🏠</div>
+          <div class="sim-body">
+            <div class="sim-price">₹1.35 Cr</div>
+            <div class="sim-title">3 BHK Builder Floor</div>
+            <div class="sim-loc">📍 Nipania, Indore</div>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <!-- RIGHT SIDEBAR -->
+  <div class="detail-sidebar">
+ 
+    <!-- CONTACT CARD -->
+    <div class="contact-card" id="inquiryForm">
+      <div class="contact-header">
+        <div class="agent-av">YS</div>
+        <div class="agent-meta">
+          <div class="agent-name">Yashraj</div>
+          <div class="agent-role">Property Owner · Listed 3 days ago</div>
+          <div class="agent-rating">★★★★★ &nbsp;4.9 (38 reviews)</div>
+        </div>
+      </div>
+      <div class="contact-body">
+        <input class="form-field" type="text" placeholder="Your full name" />
+        <input class="form-field" type="tel" placeholder="Phone number" />
+        <input class="form-field" type="email" placeholder="Email address" />
+        <textarea class="form-field" placeholder="Hi, I'm interested in this property. Please share more details."></textarea>
+        <button class="submit-btn" onclick="showToast('Inquiry sent! Rahul will contact you shortly.')">Send Inquiry →</button>
+        <button class="call-btn" onclick="showToast('Connecting call to +91 98765 43210...')">📞 Call Owner</button>
+        <p style="font-size:0.72rem;color:var(--text-muted);margin-top:10px;text-align:center;">Your contact details are safe. EstateHub never shares your data.</p>
+      </div>
+    </div>
+ 
+    <!-- EMI CALCULATOR -->
+    <div class="emi-card">
+      <div class="emi-title">🧮 EMI Calculator</div>
+ 
+      <div class="emi-field-lbl">Loan Amount <span id="loanAmt">₹1.00 Cr</span></div>
+      <input type="range" class="emi-range" min="1000000" max="20000000" step="100000" value="10000000" id="loanSlider" oninput="calcEMI()" />
+ 
+      <div class="emi-field-lbl">Interest Rate <span id="rateVal">8.5%</span></div>
+      <input type="range" class="emi-range" min="5" max="18" step="0.1" value="8.5" id="rateSlider" oninput="calcEMI()" />
+ 
+      <div class="emi-field-lbl">Loan Tenure <span id="tenureVal">20 years</span></div>
+      <input type="range" class="emi-range" min="1" max="30" step="1" value="20" id="tenureSlider" oninput="calcEMI()" />
+ 
+      <div class="emi-result">
+        <div class="emi-monthly" id="emiMonthly">₹86,782</div>
+        <div class="emi-label">Estimated Monthly EMI</div>
+        <div class="emi-breakdown">
+          <div class="emi-b-item"><div class="emi-b-val" id="emiPrincipal">₹1.00 Cr</div><div class="emi-b-lbl">Principal</div></div>
+          <div class="emi-b-item"><div class="emi-b-val" id="emiInterest">₹1.08 Cr</div><div class="emi-b-lbl">Total Interest</div></div>
+          <div class="emi-b-item"><div class="emi-b-val" id="emiTotal">₹2.08 Cr</div><div class="emi-b-lbl">Total Payable</div></div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- SHARE -->
+    <div class="share-card">
+      <div class="share-title">Share this property</div>
+      <div class="share-btns">
+        <button class="share-btn" onclick="showToast('Link copied!')">🔗 Copy Link</button>
+        <button class="share-btn" onclick="showToast('Opening WhatsApp...')">💬 WhatsApp</button>
+        <button class="share-btn" onclick="showToast('Opening email...')">📧 Email</button>
+      </div>
+    </div>
+ 
+  </div>
+</div>
+ 
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+ 
+<script>
+  // Thumbnail active state
+  document.querySelectorAll('.thumb').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+ 
+  // Read more
+  function toggleReadMore() {
+    const more = document.getElementById('moreText');
+    const btn = document.getElementById('readMoreBtn');
+    if (more.style.display === 'none') {
+      more.style.display = 'block'; btn.textContent = 'Read less ▴';
+    } else {
+      more.style.display = 'none'; btn.textContent = 'Read more ▾';
+    }
+  }
+ 
+  // EMI Calculator
+  function calcEMI() {
+    const P = parseFloat(document.getElementById('loanSlider').value);
+    const annualRate = parseFloat(document.getElementById('rateSlider').value);
+    const years = parseInt(document.getElementById('tenureSlider').value);
+    const r = annualRate / 12 / 100;
+    const n = years * 12;
+    const emi = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    const totalPay = emi * n;
+    const totalInt = totalPay - P;
+ 
+    document.getElementById('loanAmt').textContent = '₹' + formatCr(P);
+    document.getElementById('rateVal').textContent = annualRate.toFixed(1) + '%';
+    document.getElementById('tenureVal').textContent = years + ' year' + (years > 1 ? 's' : '');
+    document.getElementById('emiMonthly').textContent = '₹' + Math.round(emi).toLocaleString('en-IN');
+    document.getElementById('emiPrincipal').textContent = '₹' + formatCr(P);
+    document.getElementById('emiInterest').textContent = '₹' + formatCr(Math.round(totalInt));
+    document.getElementById('emiTotal').textContent = '₹' + formatCr(Math.round(totalPay));
+  }
+ 
+  function formatCr(val) {
+    if (val >= 10000000) return (val / 10000000).toFixed(2) + ' Cr';
+    if (val >= 100000) return (val / 100000).toFixed(2) + ' L';
+    return val.toLocaleString('en-IN');
+  }
+ 
+  calcEMI();
+ 
+  // Toast
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+ 
+  function scrollTo(sel) {
+    document.querySelector(sel).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+</body>
+</html>
+ 

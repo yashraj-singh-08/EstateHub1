@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EstateHub — My Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0B1F3A; --navy-mid: #142D52; --navy-light: #1E3F6F;
+    --gold: #C9A84C; --gold-light: #E8C97A; --gold-pale: #F5EDD3;
+    --white: #FFFFFF; --off-white: #F8F6F1;
+    --text-dark: #0B1F3A; --text-mid: #3A4F6A; --text-muted: #7A8FA8;
+    --border: #DDE3EC; --green: #1B6B3A; --red: #B92D2D;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+  body { font-family: var(--font-body); background: var(--off-white); color: var(--text-dark); display: flex; flex-direction: column; min-height: 100vh; }
+ 
+  /* TOP NAV */
+  .topnav { background: var(--navy); height: 64px; display: flex; align-items: center; padding: 0 2%; gap: 0; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--white); text-decoration: none; padding: 0 20px 0 10px; border-right: 1px solid rgba(255,255,255,0.1); margin-right: 16px; white-space: nowrap; }
+  .logo span { color: var(--gold); }
+  .topnav-links { display: flex; gap: 0; flex: 1; }
+  .tnav-link { color: rgba(255,255,255,0.6); font-size: 0.85rem; text-decoration: none; padding: 0 14px; height: 64px; display: flex; align-items: center; transition: all 0.2s; border-bottom: 2px solid transparent; }
+  .tnav-link:hover { color: var(--white); }
+  .tnav-link.active { color: var(--white); border-bottom-color: var(--gold); }
+  .topnav-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+  .notif-btn { position: relative; background: none; border: none; color: rgba(255,255,255,0.7); font-size: 1.1rem; cursor: pointer; padding: 4px; }
+  .notif-dot { position: absolute; top: 2px; right: 2px; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; border: 1.5px solid var(--navy); }
+  .user-chip { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 6px 12px; cursor: pointer; transition: background 0.2s; }
+  .user-chip:hover { background: rgba(255,255,255,0.12); }
+  .user-av { width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--navy); font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .user-name { font-size: 0.82rem; font-weight: 500; color: var(--white); }
+ 
+  /* MAIN LAYOUT */
+  .dash-layout { display: flex; flex: 1; }
+ 
+  /* SIDEBAR */
+  .dash-sidebar { width: 220px; min-width: 220px; background: var(--white); border-right: 1px solid var(--border); padding: 24px 0; display: flex; flex-direction: column; }
+  .sidebar-section { margin-bottom: 6px; }
+  .sidebar-section-lbl { font-size: 0.68rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); padding: 0 20px; margin-bottom: 6px; }
+  .sidebar-link { display: flex; align-items: center; gap: 10px; padding: 10px 20px; color: var(--text-mid); text-decoration: none; font-size: 0.875rem; font-weight: 400; transition: all 0.18s; border-left: 3px solid transparent; cursor: pointer; }
+  .sidebar-link:hover { background: var(--off-white); color: var(--text-dark); }
+  .sidebar-link.active { background: var(--gold-pale); color: var(--navy); font-weight: 600; border-left-color: var(--gold); }
+  .sidebar-link .s-icon { font-size: 1rem; width: 20px; text-align: center; }
+  .sidebar-link .s-badge { margin-left: auto; background: var(--navy); color: var(--white); font-size: 0.65rem; font-weight: 700; padding: 1px 6px; border-radius: 10px; }
+  .sidebar-link .s-badge.gold { background: var(--gold); color: var(--navy); }
+  .sidebar-bottom { margin-top: auto; padding: 16px 0; border-top: 1px solid var(--border); }
+ 
+  /* MAIN CONTENT */
+  .dash-main { flex: 1; padding: 28px 3%; overflow-x: hidden; }
+ 
+  /* SECTIONS */
+  .dash-section { display: none; }
+  .dash-section.active { display: block; }
+ 
+  /* PAGE HEADER */
+  .page-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .page-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--text-dark); }
+  .page-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+  .btn-primary { background: var(--navy); color: var(--white); border: none; padding: 10px 20px; border-radius: 4px; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-gold { background: var(--gold); color: var(--navy); border: none; padding: 10px 20px; border-radius: 4px; font-family: var(--font-body); font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+  .btn-gold:hover { background: var(--gold-light); }
+ 
+  /* STAT CARDS */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .stat-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; }
+  .stat-card.highlight { background: var(--navy); border-color: var(--navy); }
+  .stat-icon { font-size: 1.3rem; margin-bottom: 10px; display: block; }
+  .stat-val { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--text-dark); line-height: 1; }
+  .stat-card.highlight .stat-val { color: var(--gold); }
+  .stat-lbl { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+  .stat-card.highlight .stat-lbl { color: rgba(255,255,255,0.5); }
+  .stat-trend { font-size: 0.72rem; margin-top: 6px; }
+  .trend-up { color: var(--green); }
+  .trend-down { color: var(--red); }
+ 
+  /* SECTION CARDS */
+  .sec-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 20px 22px; margin-bottom: 20px; }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+  .sec-title { font-size: 0.95rem; font-weight: 700; color: var(--text-dark); }
+  .sec-link { font-size: 0.78rem; color: var(--navy-light); text-decoration: none; font-weight: 500; cursor: pointer; }
+  .sec-link:hover { text-decoration: underline; }
+ 
+  /* SAVED PROPERTIES */
+  .saved-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .s-prop-card { background: var(--white); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+  .s-prop-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(11,31,58,0.1); }
+  .s-prop-img { height: 130px; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; opacity: 0.5; }
+  .si-1 { background: linear-gradient(145deg,#b8cde0,#8aafc9); }
+  .si-2 { background: linear-gradient(145deg,#c5d0b8,#8aa07a); }
+  .si-3 { background: linear-gradient(145deg,#d4c5b8,#b89a80); }
+  .si-4 { background: linear-gradient(145deg,#b8c5d4,#8095ad); }
+  .s-prop-body { padding: 12px 14px; }
+  .s-prop-price { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+  .s-prop-title { font-size: 0.82rem; font-weight: 500; color: var(--text-dark); margin: 2px 0; }
+  .s-prop-loc { font-size: 0.74rem; color: var(--text-muted); }
+  .s-prop-actions { display: flex; gap: 6px; margin-top: 10px; }
+  .s-btn { flex: 1; padding: 6px 8px; border-radius: 4px; font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center; }
+  .s-btn-view { background: var(--navy); color: var(--white); border: none; }
+  .s-btn-view:hover { background: var(--navy-light); }
+  .s-btn-del { background: var(--white); color: var(--red); border: 1px solid #e8c0c0; }
+  .s-btn-del:hover { background: #fdf0f0; }
+ 
+  /* MY LISTINGS TABLE */
+  .listing-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .listing-table th { text-align: left; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--off-white); }
+  .listing-table td { padding: 12px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .listing-table tr:last-child td { border-bottom: none; }
+  .listing-table tr:hover td { background: var(--off-white); }
+  .lt-prop { display: flex; align-items: center; gap: 10px; }
+  .lt-thumb { width: 48px; height: 36px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; opacity: 0.6; flex-shrink: 0; }
+  .lt-name { font-weight: 500; color: var(--text-dark); font-size: 0.85rem; }
+  .lt-loc { font-size: 0.72rem; color: var(--text-muted); }
+  .status-pill { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; }
+  .s-active { background: #e0f2e8; color: var(--green); }
+  .s-pending { background: var(--gold-pale); color: #8a6010; }
+  .s-inactive { background: #f0f0f0; color: var(--text-muted); }
+  .tbl-actions { display: flex; gap: 6px; }
+  .tbl-btn { padding: 5px 10px; border-radius: 3px; font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--white); color: var(--text-mid); transition: all 0.2s; }
+  .tbl-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .tbl-btn.danger:hover { border-color: var(--red); color: var(--red); }
+ 
+  /* INQUIRIES */
+  .inquiry-list { display: flex; flex-direction: column; gap: 12px; }
+  .inquiry-item { background: var(--off-white); border: 1px solid var(--border); border-radius: 7px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px; }
+  .inq-av { width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: var(--white); font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .inq-body { flex: 1; }
+  .inq-name { font-weight: 600; font-size: 0.875rem; color: var(--text-dark); }
+  .inq-prop { font-size: 0.75rem; color: var(--text-muted); margin: 2px 0 6px; }
+  .inq-msg { font-size: 0.82rem; color: var(--text-mid); line-height: 1.55; }
+  .inq-meta { font-size: 0.7rem; color: var(--text-muted); margin-top: 6px; }
+  .inq-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+  .inq-btn { padding: 6px 14px; border-radius: 4px; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; white-space: nowrap; }
+  .inq-reply { background: var(--navy); color: var(--white); }
+  .inq-reply:hover { background: var(--navy-light); }
+  .inq-dismiss { background: var(--white); color: var(--text-muted); border: 1px solid var(--border) !important; border: none; }
+ 
+  /* ACTIVITY FEED */
+  .activity-list { display: flex; flex-direction: column; }
+  .activity-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .activity-item:last-child { border-bottom: none; }
+  .act-dot { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+  .act-dot.view { background: #e6f1fb; }
+  .act-dot.save { background: #faeeda; }
+  .act-dot.msg { background: #e0f2e8; }
+  .act-dot.list { background: var(--gold-pale); }
+  .act-text { font-size: 0.82rem; color: var(--text-mid); line-height: 1.55; flex: 1; }
+  .act-text strong { color: var(--text-dark); font-weight: 600; }
+  .act-time { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; margin-top: 2px; }
+ 
+  /* PROFILE FORM */
+  .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .profile-grid .full { grid-column: 1 / -1; }
+  .form-group { margin-bottom: 0; }
+  .form-group label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-mid); margin-bottom: 5px; letter-spacing: 0.3px; }
+  .form-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 5px; font-family: var(--font-body); font-size: 0.875rem; color: var(--text-dark); background: var(--off-white); outline: none; transition: border-color 0.2s; }
+  .form-input:focus { border-color: var(--gold); background: var(--white); }
+  .avatar-wrap { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+  .profile-av { width: 70px; height: 70px; border-radius: 50%; background: var(--gold); color: var(--navy); font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .av-actions { display: flex; flex-direction: column; gap: 6px; }
+  .av-btn { padding: 7px 14px; border-radius: 4px; font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--white); color: var(--text-mid); transition: all 0.2s; }
+  .av-btn:hover { border-color: var(--navy); color: var(--navy); }
+ 
+  /* ALERTS SECTION */
+  .alert-list { display: flex; flex-direction: column; gap: 12px; }
+  .alert-item { background: var(--off-white); border: 1px solid var(--border); border-radius: 7px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; }
+  .alert-icon { font-size: 1.4rem; }
+  .alert-body { flex: 1; }
+  .alert-title { font-size: 0.875rem; font-weight: 600; color: var(--text-dark); }
+  .alert-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+  .toggle-switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider { position: absolute; inset: 0; background: var(--border); border-radius: 22px; cursor: pointer; transition: background 0.2s; }
+  .toggle-slider:before { content: ''; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: var(--white); border-radius: 50%; transition: transform 0.2s; }
+  .toggle-switch input:checked + .toggle-slider { background: var(--navy); }
+  .toggle-switch input:checked + .toggle-slider:before { transform: translateX(18px); }
+ 
+  /* TOAST */
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(60px); background: var(--navy); color: var(--white); padding: 11px 22px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; z-index: 999; transition: transform 0.3s; pointer-events: none; white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+ 
+  @media (max-width: 860px) {
+    .dash-sidebar { display: none; }
+    .profile-grid { grid-template-columns: 1fr; }
+    .profile-grid .full { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- TOP NAV -->
+<div class="topnav">
+  <a class="logo" href="estatehub.html">Estate<span>Hub</span></a>
+  <div class="topnav-links">
+    <a class="tnav-link" href="estatehub.html">Home</a>
+    <a class="tnav-link" href="estatehub-listings.html">Browse</a>
+    <a class="tnav-link active" href="#">Dashboard</a>
+  </div>
+  <div class="topnav-right">
+    <button class="notif-btn" onclick="showToast('3 new notifications')">🔔<span class="notif-dot"></span></button>
+    <div class="user-chip">
+      <div class="user-av">YS</div>
+      <div class="user-name">Yashraj S.</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- DASHBOARD LAYOUT -->
+<div class="dash-layout">
+ 
+  <!-- SIDEBAR -->
+  <aside class="dash-sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-lbl">Overview</div>
+      <div class="sidebar-link active" onclick="showSection('overview', this)"><span class="s-icon">🏠</span> Dashboard</div>
+      <div class="sidebar-link" onclick="showSection('activity', this)"><span class="s-icon">📊</span> Activity</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-lbl">Properties</div>
+      <div class="sidebar-link" onclick="showSection('saved', this)"><span class="s-icon">🔖</span> Saved <span class="s-badge gold">4</span></div>
+      <div class="sidebar-link" onclick="showSection('listings', this)"><span class="s-icon">📋</span> My Listings <span class="s-badge">3</span></div>
+      <div class="sidebar-link" onclick="showSection('inquiries', this)"><span class="s-icon">💬</span> Inquiries <span class="s-badge">5</span></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-lbl">Account</div>
+      <div class="sidebar-link" onclick="showSection('alerts', this)"><span class="s-icon">🔔</span> Alerts</div>
+      <div class="sidebar-link" onclick="showSection('profile', this)"><span class="s-icon">👤</span> Profile</div>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-link" onclick="showToast('Signing out...')"><span class="s-icon">🚪</span> Sign Out</div>
+    </div>
+  </aside>
+ 
+  <!-- MAIN -->
+  <main class="dash-main">
+ 
+    <!-- ===== OVERVIEW ===== -->
+    <div class="dash-section active" id="sec-overview">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Good morning, Yashraj 👋</div>
+          <div class="page-sub">Here's a snapshot of your EstateHub activity.</div>
+        </div>
+        <button class="btn-gold" onclick="showSection('listings', document.querySelector('[onclick*=listings]'))">+ Post New Listing</button>
+      </div>
+ 
+      <div class="stat-grid">
+        <div class="stat-card highlight">
+          <span class="stat-icon">📋</span>
+          <div class="stat-val">3</div>
+          <div class="stat-lbl">Active Listings</div>
+          <div class="stat-trend" style="color:var(--gold-light);">↑ 1 this month</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">👁️</span>
+          <div class="stat-val">1,240</div>
+          <div class="stat-lbl">Total Property Views</div>
+          <div class="stat-trend trend-up">↑ 18% this week</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">💬</span>
+          <div class="stat-val">5</div>
+          <div class="stat-lbl">New Inquiries</div>
+          <div class="stat-trend trend-up">↑ 3 unread</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🔖</span>
+          <div class="stat-val">4</div>
+          <div class="stat-lbl">Saved Properties</div>
+          <div class="stat-trend" style="color:var(--text-muted);">Last saved 2 hrs ago</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">📞</span>
+          <div class="stat-val">12</div>
+          <div class="stat-lbl">Contact Requests</div>
+          <div class="stat-trend trend-up">↑ 4 this week</div>
+        </div>
+      </div>
+ 
+      <!-- Recent inquiries preview -->
+      <div class="sec-card">
+        <div class="sec-head">
+          <div class="sec-title">Recent Inquiries</div>
+          <span class="sec-link" onclick="showSection('inquiries', null)">View all →</span>
+        </div>
+        <div class="inquiry-list">
+          <div class="inquiry-item">
+            <div class="inq-av">PS</div>
+            <div class="inq-body">
+              <div class="inq-name">Arunima</div>
+              <div class="inq-prop">Re: 3 BHK Apartment, Vijay Nagar — ₹1.25 Cr</div>
+              <div class="inq-msg">Hi, I'm very interested in this property. Could we schedule a visit this weekend?</div>
+              <div class="inq-meta">2 hours ago · via EstateHub</div>
+            </div>
+            <div class="inq-actions">
+              <button class="inq-btn inq-reply" onclick="showToast('Opening reply...')">Reply</button>
+              <button class="inq-btn inq-dismiss" style="background:var(--white);color:var(--text-muted);border:1px solid var(--border);border-radius:4px;padding:6px 14px;cursor:pointer;font-family:var(--font-body);font-size:0.75rem;font-weight:600;" onclick="showToast('Inquiry dismissed')">Dismiss</button>
+            </div>
+          </div>
+          <div class="inquiry-item">
+            <div class="inq-av" style="background:var(--navy-light);">AM</div>
+            <div class="inq-body">
+              <div class="inq-name">Darshil</div>
+              <div class="inq-prop">Re: 4 BHK Villa, Scheme 54 — ₹28,000/mo</div>
+              <div class="inq-msg">Is the price negotiable? I'm looking to move in by next month.</div>
+              <div class="inq-meta">Yesterday, 4:32 PM</div>
+            </div>
+            <div class="inq-actions">
+              <button class="inq-btn inq-reply" onclick="showToast('Opening reply...')">Reply</button>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Saved preview -->
+      <div class="sec-card">
+        <div class="sec-head">
+          <div class="sec-title">Recently Saved</div>
+          <span class="sec-link" onclick="showSection('saved', null)">View all →</span>
+        </div>
+        <div class="saved-grid">
+          <div class="s-prop-card">
+            <div class="s-prop-img si-1">🏙️</div>
+            <div class="s-prop-body">
+              <div class="s-prop-price">₹1.25 Cr</div>
+              <div class="s-prop-title">3 BHK Apartment</div>
+              <div class="s-prop-loc">📍 Vijay Nagar, Indore</div>
+              <div class="s-prop-actions">
+                <button class="s-btn s-btn-view" onclick="showToast('Opening property...')">View</button>
+                <button class="s-btn s-btn-del" onclick="this.closest('.s-prop-card').remove();showToast('Removed from saved')">Remove</button>
+              </div>
+            </div>
+          </div>
+          <div class="s-prop-card">
+            <div class="s-prop-img si-3">🏡</div>
+            <div class="s-prop-body">
+              <div class="s-prop-price">₹85 L</div>
+              <div class="s-prop-title">2 BHK Modern Flat</div>
+              <div class="s-prop-loc">📍 Nipania, Indore</div>
+              <div class="s-prop-actions">
+                <button class="s-btn s-btn-view" onclick="showToast('Opening property...')">View</button>
+                <button class="s-btn s-btn-del" onclick="this.closest('.s-prop-card').remove();showToast('Removed from saved')">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- ===== SAVED ===== -->
+    <div class="dash-section" id="sec-saved">
+      <div class="page-header">
+        <div><div class="page-title">Saved Properties</div><div class="page-sub">4 properties saved to your account</div></div>
+      </div>
+      <div class="saved-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;">
+        <div class="s-prop-card"><div class="s-prop-img si-1">🏙️</div><div class="s-prop-body"><div class="s-prop-price">₹1.25 Cr</div><div class="s-prop-title">3 BHK Apartment</div><div class="s-prop-loc">📍 Vijay Nagar</div><div class="s-prop-actions"><button class="s-btn s-btn-view" onclick="showToast('Opening...')">View</button><button class="s-btn s-btn-del" onclick="this.closest('.s-prop-card').remove();showToast('Removed')">Remove</button></div></div></div>
+        <div class="s-prop-card"><div class="s-prop-img si-2">🏡</div><div class="s-prop-body"><div class="s-prop-price">₹28K/mo</div><div class="s-prop-title">4 BHK Villa</div><div class="s-prop-loc">📍 Scheme 54</div><div class="s-prop-actions"><button class="s-btn s-btn-view" onclick="showToast('Opening...')">View</button><button class="s-btn s-btn-del" onclick="this.closest('.s-prop-card').remove();showToast('Removed')">Remove</button></div></div></div>
+        <div class="s-prop-card"><div class="s-prop-img si-3">🏢</div><div class="s-prop-body"><div class="s-prop-price">₹85 L</div><div class="s-prop-title">2 BHK Modern Flat</div><div class="s-prop-loc">📍 Nipania</div><div class="s-prop-actions"><button class="s-btn s-btn-view" onclick="showToast('Opening...')">View</button><button class="s-btn s-btn-del" onclick="this.closest('.s-prop-card').remove();showToast('Removed')">Remove</button></div></div></div>
+        <div class="s-prop-card"><div class="s-prop-img si-4">🌇</div><div class="s-prop-body"><div class="s-prop-price">₹1.8 Cr</div><div class="s-prop-title">3 BHK Builder Floor</div><div class="s-prop-loc">📍 Bicholi Mardana</div><div class="s-prop-actions"><button class="s-btn s-btn-view" onclick="showToast('Opening...')">View</button><button class="s-btn s-btn-del" onclick="this.closest('.s-prop-card').remove();showToast('Removed')">Remove</button></div></div></div>
+      </div>
+    </div>
+ 
+    <!-- ===== MY LISTINGS ===== -->
+    <div class="dash-section" id="sec-listings">
+      <div class="page-header">
+        <div><div class="page-title">My Listings</div><div class="page-sub">3 properties posted by you</div></div>
+        <button class="btn-gold" onclick="showToast('Opening listing form...')">+ Post New Listing</button>
+      </div>
+      <div class="sec-card" style="padding:0;overflow:hidden;">
+        <table class="listing-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Price</th>
+              <th>Views</th>
+              <th>Inquiries</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="lt-prop"><div class="lt-thumb si-1">🏙️</div><div><div class="lt-name">3 BHK Apartment</div><div class="lt-loc">Vijay Nagar, Indore</div></div></div></td>
+              <td style="font-weight:600;">₹1.25 Cr</td>
+              <td>842</td>
+              <td>5</td>
+              <td><span class="status-pill s-active">Active</span></td>
+              <td><div class="tbl-actions"><button class="tbl-btn" onclick="showToast('Opening edit form...')">Edit</button><button class="tbl-btn danger" onclick="showToast('Listing paused')">Pause</button><button class="tbl-btn danger" onclick="showToast('Are you sure? (demo)')">Delete</button></div></td>
+            </tr>
+            <tr>
+              <td><div class="lt-prop"><div class="lt-thumb si-2">🏡</div><div><div class="lt-name">4 BHK Villa</div><div class="lt-loc">Scheme 54, Indore</div></div></div></td>
+              <td style="font-weight:600;">₹28,000/mo</td>
+              <td>310</td>
+              <td>3</td>
+              <td><span class="status-pill s-active">Active</span></td>
+              <td><div class="tbl-actions"><button class="tbl-btn" onclick="showToast('Opening edit form...')">Edit</button><button class="tbl-btn danger" onclick="showToast('Listing paused')">Pause</button><button class="tbl-btn danger" onclick="showToast('Are you sure? (demo)')">Delete</button></div></td>
+            </tr>
+            <tr>
+              <td><div class="lt-prop"><div class="lt-thumb si-3">🏗️</div><div><div class="lt-name">Commercial Office</div><div class="lt-loc">Palasia, Indore</div></div></div></td>
+              <td style="font-weight:600;">₹2.8 Cr</td>
+              <td>88</td>
+              <td>2</td>
+              <td><span class="status-pill s-pending">Pending Review</span></td>
+              <td><div class="tbl-actions"><button class="tbl-btn" onclick="showToast('Opening edit form...')">Edit</button><button class="tbl-btn danger" onclick="showToast('Listing deleted')">Delete</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+ 
+    <!-- ===== INQUIRIES ===== -->
+    <div class="dash-section" id="sec-inquiries">
+      <div class="page-header">
+        <div><div class="page-title">Inquiries</div><div class="page-sub">5 inquiries received on your properties</div></div>
+      </div>
+      <div class="sec-card">
+        <div class="inquiry-list">
+          <div class="inquiry-item">
+            <div class="inq-av">PS</div>
+            <div class="inq-body"><div class="inq-name">Sarthak</div><div class="inq-prop">3 BHK Apartment, Vijay Nagar</div><div class="inq-msg">Hi, I'm very interested in this property. Could we schedule a visit this weekend?</div><div class="inq-meta">2 hours ago</div></div>
+            <div class="inq-actions"><button class="inq-btn inq-reply" onclick="showToast('Opening reply...')">Reply</button></div>
+          </div>
+          <div class="inquiry-item">
+            <div class="inq-av" style="background:var(--navy-light);">AM</div>
+            <div class="inq-body"><div class="inq-name">Aditi</div><div class="inq-prop">4 BHK Villa, Scheme 54</div><div class="inq-msg">Is the price negotiable? I'm looking to move in by next month.</div><div class="inq-meta">Yesterday, 4:32 PM</div></div>
+            <div class="inq-actions"><button class="inq-btn inq-reply" onclick="showToast('Opening reply...')">Reply</button></div>
+          </div>
+          <div class="inquiry-item">
+            <div class="inq-av" style="background:#4a3060;color:#fff;">DV</div>
+            <div class="inq-body"><div class="inq-name">Aayan Pandit</div><div class="inq-prop">3 BHK Apartment, Vijay Nagar</div><div class="inq-msg">What is the maintenance charge per month? Is the society gated?</div><div class="inq-meta">2 days ago</div></div>
+            <div class="inq-actions"><button class="inq-btn inq-reply" onclick="showToast('Opening reply...')">Reply</button></div>
+          </div>
+          <div class="inquiry-item" style="opacity:0.6;">
+            <div class="inq-av" style="background:#5a7a5a;color:#fff;">SK</div>
+            <div class="inq-body"><div class="inq-name">Abhinay Jat</div><div class="inq-prop">Commercial Office, Palasia</div><div class="inq-msg">We are a startup looking for a 3,000 sq ft space. Would you consider a lease?</div><div class="inq-meta">3 days ago · Replied</div></div>
+            <div class="inq-actions"><button class="inq-btn" style="background:var(--off-white);color:var(--text-muted);border:1px solid var(--border);border-radius:4px;padding:6px 14px;font-family:var(--font-body);font-size:0.75rem;cursor:default;">Replied</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- ===== ACTIVITY ===== -->
+    <div class="dash-section" id="sec-activity">
+      <div class="page-header"><div><div class="page-title">Activity</div><div class="page-sub">Your recent actions on EstateHub</div></div></div>
+      <div class="sec-card">
+        <div class="activity-list">
+          <div class="activity-item"><div class="act-dot view">👁️</div><div class="act-body"><div class="act-text">You viewed <strong>3 BHK Apartment, Vijay Nagar</strong></div><div class="act-time">Today, 11:32 AM</div></div></div>
+          <div class="activity-item"><div class="act-dot msg">💬</div><div class="act-body"><div class="act-text">New inquiry from <strong>Aditi Sharma</strong> on your listing</div><div class="act-time">Today, 10:14 AM</div></div></div>
+          <div class="activity-item"><div class="act-dot save">🔖</div><div class="act-body"><div class="act-text">You saved <strong>3 BHK Builder Floor, Bicholi Mardana</strong></div><div class="act-time">Yesterday, 6:45 PM</div></div></div>
+          <div class="activity-item"><div class="act-dot list">📋</div><div class="act-body"><div class="act-text">You posted a new listing: <strong>Commercial Office, Palasia</strong></div><div class="act-time">2 days ago</div></div></div>
+          <div class="activity-item"><div class="act-dot view">👁️</div><div class="act-body"><div class="act-text">Your listing <strong>4 BHK Villa</strong> received 42 views today</div><div class="act-time">2 days ago</div></div></div>
+          <div class="activity-item"><div class="act-dot msg">💬</div><div class="act-body"><div class="act-text">You replied to inquiry from <strong>Yash</strong></div><div class="act-time">3 days ago</div></div></div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- ===== ALERTS ===== -->
+    <div class="dash-section" id="sec-alerts">
+      <div class="page-header"><div><div class="page-title">Property Alerts</div><div class="page-sub">Get notified when matching properties are listed</div></div></div>
+      <div class="sec-card">
+        <div class="alert-list">
+          <div class="alert-item"><div class="alert-icon">🔍</div><div class="alert-body"><div class="alert-title">3 BHK in Vijay Nagar under ₹1.5 Cr</div><div class="alert-desc">Daily alert · Last matched 1 new property today</div></div><label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label></div>
+          <div class="alert-item"><div class="alert-icon">🏡</div><div class="alert-body"><div class="alert-title">Villas for Rent in Indore under ₹35,000/mo</div><div class="alert-desc">Weekly alert · 3 new matches this week</div></div><label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label></div>
+          <div class="alert-item"><div class="alert-icon">🏢</div><div class="alert-body"><div class="alert-title">Commercial spaces in Palasia / AB Road</div><div class="alert-desc">Instant alert · No new matches in 5 days</div></div><label class="toggle-switch"><input type="checkbox" /><span class="toggle-slider"></span></label></div>
+        </div>
+        <button style="margin-top:16px;padding:9px 18px;border:1px dashed var(--border);border-radius:5px;background:var(--white);color:var(--text-mid);font-family:var(--font-body);font-size:0.82rem;cursor:pointer;width:100%;" onclick="showToast('Opening alert setup...')">+ Create New Alert</button>
+      </div>
+    </div>
+ 
+    <!-- ===== PROFILE ===== -->
+    <div class="dash-section" id="sec-profile">
+      <div class="page-header"><div><div class="page-title">My Profile</div><div class="page-sub">Manage your account details and preferences</div></div></div>
+      <div class="sec-card">
+        <div class="avatar-wrap">
+          <div class="profile-av">YS</div>
+          <div class="av-actions">
+            <button class="av-btn" onclick="showToast('Opening photo upload...')">Upload Photo</button>
+            <button class="av-btn" onclick="showToast('Photo removed')">Remove</button>
+          </div>
+        </div>
+        <div class="profile-grid">
+          <div class="form-group"><label>First Name</label><input class="form-input" value="Yashraj" /></div>
+          <div class="form-group"><label>Last Name</label><input class="form-input" value="Sisodiya" /></div>
+          <div class="form-group"><label>Email Address</label><input class="form-input" type="email" value="yashrajsinghsisodiya06@email.com" /></div>
+          <div class="form-group"><label>Phone Number</label><input class="form-input" type="tel" value="+91 8839012921" /></div>
+          <div class="form-group full"><label>City / Location</label><input class="form-input" value="Indore, Madhya Pradesh" /></div>
+          <div class="form-group full"><label>About You (optional)</label><textarea class="form-input" rows="3" style="resize:vertical;">Property owner and real estate enthusiast based in Indore.</textarea></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px;">
+          <button class="btn-gold" onclick="showToast('Profile updated successfully!')">Save Changes</button>
+          <button class="btn-primary" onclick="showToast('Password reset email sent!')">Change Password</button>
+        </div>
+      </div>
+    </div>
+ 
+  </main>
+</div>
+ 
+<div class="toast" id="toast"></div>
+ 
+<script>
+  function showSection(name, clickedEl) {
+    document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-' + name).classList.add('active');
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    if (clickedEl) clickedEl.classList.add('active');
+    else {
+      document.querySelectorAll('.sidebar-link').forEach(l => {
+        if (l.getAttribute('onclick') && l.getAttribute('onclick').includes("'" + name + "'")) l.classList.add('active');
+      });
+    }
+  }
+ 
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+</script>
+</body>
+</html>
+ 
