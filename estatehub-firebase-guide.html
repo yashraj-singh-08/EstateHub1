@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EstateHub — Firebase Integration Guide</title>
+<title>EstateHub - Firebase Integration Guide</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -155,7 +155,7 @@
 
 <div class="topbar">
   <a class="logo" href="estatehub.html">Estate<span>Hub</span></a>
-  <div class="top-tag">Firebase Integration Guide — Days 7–10</div>
+  <div class="top-tag">Firebase Integration Guide - Days 7-10</div>
 </div>
 
 <div class="guide-layout">
@@ -189,9 +189,9 @@
 
     <!-- HERO -->
     <div class="guide-hero">
-      <div class="hero-tag">Days 7 – 10</div>
+      <div class="hero-tag">Days 7 - 10</div>
       <h1>Wiring <em>Firebase</em> to EstateHub</h1>
-      <p>A step-by-step guide to connect real authentication, a live database, and image storage to all 5 pages you've built — no prior backend experience required.</p>
+      <p>A step-by-step guide to connect real authentication, a live database, and image storage to all 5 pages you've built - no prior backend experience required.</p>
       <div class="hero-pills">
         <span class="hero-pill">🔥 Firebase v10</span>
         <span class="hero-pill">🔑 Auth</span>
@@ -218,7 +218,7 @@
     <div class="step-section" id="step1">
       <div class="step-header">
         <div class="step-badge">1</div>
-        <div><div class="step-title">Create Your Firebase Project</div><div class="step-subtitle">~15 minutes — done only once</div></div>
+        <div><div class="step-title">Create Your Firebase Project</div><div class="step-subtitle">~15 minutes - done only once</div></div>
       </div>
 
       <div class="callout callout-tip">
@@ -239,11 +239,11 @@
 
       <div class="callout callout-warn">
         <span class="callout-icon">⚠️</span>
-        <div class="callout-body"><strong>Save your config!</strong> You'll paste it into every HTML file. It looks like the code below — yours will have different values.</div>
+        <div class="callout-body"><strong>Save your config!</strong> You'll paste it into every HTML file. It looks like the code below - yours will have different values.</div>
       </div>
 
       <div class="code-wrap">
-        <div class="code-header"><span class="code-lang">javascript — your firebase config</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+        <div class="code-header"><span class="code-lang">javascript - your firebase config</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
         <pre><code><span class="cm">// Paste YOUR values from Firebase Console → Project Settings</span>
 <span class="kw">const</span> <span class="vr">firebaseConfig</span> <span class="pn">= {</span>
   <span class="vr">apiKey</span><span class="pn">:</span> <span class="str">"AIzaSyXXXXXXXXXXXXXXXXXXXXX"</span><span class="pn">,</span>
@@ -260,7 +260,7 @@
     <div class="step-section" id="step2">
       <div class="step-header">
         <div class="step-badge">2</div>
-        <div><div class="step-title">Project File Structure</div><div class="step-subtitle">Create one shared config file — import it everywhere</div></div>
+        <div><div class="step-title">Project File Structure</div><div class="step-subtitle">Create one shared config file - import it everywhere</div></div>
       </div>
 
       <p>Instead of pasting the Firebase config into every HTML file, create one shared JS file. This is cleaner and easier to update.</p>
@@ -282,7 +282,7 @@
       </div>
 
       <div class="code-wrap">
-        <div class="code-header"><span class="code-lang">js/firebase-config.js — create this file</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+        <div class="code-header"><span class="code-lang">js/firebase-config.js - create this file</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
         <pre><code><span class="cm">// js/firebase-config.js</span>
 <span class="cm">// Paste YOUR config values from Step 1 here</span>
 
@@ -331,7 +331,7 @@
 <span class="pn">}</span> <span class="kw">from</span> <span class="str">"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"</span><span class="pn">;</span>
 <span class="kw">import</span> <span class="pn">{</span> <span class="fn">doc</span><span class="pn">,</span> <span class="fn">setDoc</span> <span class="pn">}</span> <span class="kw">from</span> <span class="str">"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"</span><span class="pn">;</span>
 
-<span class="cm">// ── REGISTER ────────────────────────────────────────</span>
+<span class="cm">// -- REGISTER ────────────────────────────────────────</span>
 <span class="kw">export async function</span> <span class="fn">registerUser</span><span class="pn">(</span><span class="vr">name</span><span class="pn">,</span> <span class="vr">email</span><span class="pn">,</span> <span class="vr">password</span><span class="pn">,</span> <span class="vr">phone</span><span class="pn">,</span> <span class="vr">role</span><span class="pn">) {</span>
   <span class="kw">const</span> <span class="vr">cred</span> <span class="pn">=</span> <span class="kw">await</span> <span class="fn">createUserWithEmailAndPassword</span><span class="pn">(</span><span class="vr">auth</span><span class="pn">,</span> <span class="vr">email</span><span class="pn">,</span> <span class="vr">password</span><span class="pn">);</span>
 
@@ -344,19 +344,19 @@
   <span class="kw">return</span> <span class="vr">cred</span><span class="pn">.</span><span class="vr">user</span><span class="pn">;</span>
 <span class="pn">}</span>
 
-<span class="cm">// ── LOGIN ────────────────────────────────────────────</span>
+<span class="cm">// -- LOGIN ────────────────────────────────────────────</span>
 <span class="kw">export async function</span> <span class="fn">loginUser</span><span class="pn">(</span><span class="vr">email</span><span class="pn">,</span> <span class="vr">password</span><span class="pn">) {</span>
   <span class="kw">const</span> <span class="vr">cred</span> <span class="pn">=</span> <span class="kw">await</span> <span class="fn">signInWithEmailAndPassword</span><span class="pn">(</span><span class="vr">auth</span><span class="pn">,</span> <span class="vr">email</span><span class="pn">,</span> <span class="vr">password</span><span class="pn">);</span>
   <span class="kw">return</span> <span class="vr">cred</span><span class="pn">.</span><span class="vr">user</span><span class="pn">;</span>
 <span class="pn">}</span>
 
-<span class="cm">// ── LOGOUT ───────────────────────────────────────────</span>
+<span class="cm">// -- LOGOUT ───────────────────────────────────────────</span>
 <span class="kw">export async function</span> <span class="fn">logoutUser</span><span class="pn">() {</span>
   <span class="kw">await</span> <span class="fn">signOut</span><span class="pn">(</span><span class="vr">auth</span><span class="pn">);</span>
   <span class="vr">window</span><span class="pn">.</span><span class="vr">location</span><span class="pn">.</span><span class="vr">href</span> <span class="pn">=</span> <span class="str">"estatehub-auth.html"</span><span class="pn">;</span>
 <span class="pn">}</span>
 
-<span class="cm">// ── AUTH GUARD: redirect if not logged in ────────────</span>
+<span class="cm">// -- AUTH GUARD: redirect if not logged in ────────────</span>
 <span class="cm">// Call this at top of dashboard.html script</span>
 <span class="kw">export function</span> <span class="fn">requireLogin</span><span class="pn">() {</span>
   <span class="fn">onAuthStateChanged</span><span class="pn">(</span><span class="vr">auth</span><span class="pn">, (</span><span class="vr">user</span><span class="pn">) => {</span>
@@ -364,7 +364,7 @@
   <span class="pn">});</span>
 <span class="pn">}</span>
 
-<span class="cm">// ── GET CURRENT USER ─────────────────────────────────</span>
+<span class="cm">// -- GET CURRENT USER ─────────────────────────────────</span>
 <span class="kw">export function</span> <span class="fn">getCurrentUser</span><span class="pn">() {</span>
   <span class="kw">return</span> <span class="vr">auth</span><span class="pn">.</span><span class="vr">currentUser</span><span class="pn">;</span>
 <span class="pn">}</span></code></pre>
@@ -390,7 +390,7 @@
       </table>
 
       <div class="code-wrap">
-        <div class="code-header"><span class="code-lang">js/listings.js — read and write properties</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+        <div class="code-header"><span class="code-lang">js/listings.js - read and write properties</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
         <pre><code><span class="cm">// js/listings.js</span>
 <span class="kw">import</span> <span class="pn">{</span> <span class="vr">db</span><span class="pn">,</span> <span class="vr">auth</span> <span class="pn">}</span> <span class="kw">from</span> <span class="str">"./firebase-config.js"</span><span class="pn">;</span>
 <span class="kw">import</span> <span class="pn">{</span>
@@ -398,7 +398,7 @@
   <span class="fn">doc</span><span class="pn">,</span> <span class="fn">query</span><span class="pn">,</span> <span class="fn">where</span><span class="pn">,</span> <span class="fn">orderBy</span><span class="pn">,</span> <span class="fn">limit</span>
 <span class="pn">}</span> <span class="kw">from</span> <span class="str">"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"</span><span class="pn">;</span>
 
-<span class="cm">// ── FETCH ALL LISTINGS (for listings page) ──────────</span>
+<span class="cm">// -- FETCH ALL LISTINGS (for listings page) ──────────</span>
 <span class="kw">export async function</span> <span class="fn">getAllListings</span><span class="pn">() {</span>
   <span class="kw">const</span> <span class="vr">q</span> <span class="pn">=</span> <span class="fn">query</span><span class="pn">(</span>
     <span class="fn">collection</span><span class="pn">(</span><span class="vr">db</span><span class="pn">,</span> <span class="str">"properties"</span><span class="pn">),</span>
@@ -409,7 +409,7 @@
   <span class="kw">return</span> <span class="vr">snap</span><span class="pn">.</span><span class="vr">docs</span><span class="pn">.</span><span class="fn">map</span><span class="pn">(</span><span class="vr">d</span> <span class="pn">=></span> <span class="pn">({</span> <span class="vr">id</span><span class="pn">:</span> <span class="vr">d</span><span class="pn">.</span><span class="vr">id</span><span class="pn">, ...</span><span class="vr">d</span><span class="pn">.</span><span class="fn">data</span><span class="pn">() }));</span>
 <span class="pn">}</span>
 
-<span class="cm">// ── FETCH FEATURED (for homepage) ───────────────────</span>
+<span class="cm">// -- FETCH FEATURED (for homepage) ───────────────────</span>
 <span class="kw">export async function</span> <span class="fn">getFeaturedListings</span><span class="pn">() {</span>
   <span class="kw">const</span> <span class="vr">q</span> <span class="pn">=</span> <span class="fn">query</span><span class="pn">(</span>
     <span class="fn">collection</span><span class="pn">(</span><span class="vr">db</span><span class="pn">,</span> <span class="str">"properties"</span><span class="pn">),</span>
@@ -421,13 +421,13 @@
   <span class="kw">return</span> <span class="vr">snap</span><span class="pn">.</span><span class="vr">docs</span><span class="pn">.</span><span class="fn">map</span><span class="pn">(</span><span class="vr">d</span> <span class="pn">=></span> <span class="pn">({</span> <span class="vr">id</span><span class="pn">:</span> <span class="vr">d</span><span class="pn">.</span><span class="vr">id</span><span class="pn">, ...</span><span class="vr">d</span><span class="pn">.</span><span class="fn">data</span><span class="pn">() }));</span>
 <span class="pn">}</span>
 
-<span class="cm">// ── FETCH SINGLE PROPERTY (for detail page) ─────────</span>
+<span class="cm">// -- FETCH SINGLE PROPERTY (for detail page) ─────────</span>
 <span class="kw">export async function</span> <span class="fn">getProperty</span><span class="pn">(</span><span class="vr">propertyId</span><span class="pn">) {</span>
   <span class="kw">const</span> <span class="vr">snap</span> <span class="pn">=</span> <span class="kw">await</span> <span class="fn">getDoc</span><span class="pn">(</span><span class="fn">doc</span><span class="pn">(</span><span class="vr">db</span><span class="pn">,</span> <span class="str">"properties"</span><span class="pn">,</span> <span class="vr">propertyId</span><span class="pn">));</span>
   <span class="kw">return</span> <span class="vr">snap</span><span class="pn">.</span><span class="fn">exists</span><span class="pn">()</span> <span class="pn">? {</span> <span class="vr">id</span><span class="pn">:</span> <span class="vr">snap</span><span class="pn">.</span><span class="vr">id</span><span class="pn">, ...</span><span class="vr">snap</span><span class="pn">.</span><span class="fn">data</span><span class="pn">() } :</span> <span class="cn">null</span><span class="pn">;</span>
 <span class="pn">}</span>
 
-<span class="cm">// ── POST NEW LISTING ─────────────────────────────────</span>
+<span class="cm">// -- POST NEW LISTING ─────────────────────────────────</span>
 <span class="kw">export async function</span> <span class="fn">postListing</span><span class="pn">(</span><span class="vr">data</span><span class="pn">) {</span>
   <span class="kw">const</span> <span class="vr">user</span> <span class="pn">=</span> <span class="vr">auth</span><span class="pn">.</span><span class="vr">currentUser</span><span class="pn">;</span>
   <span class="kw">if</span> <span class="pn">(!</span><span class="vr">user</span><span class="pn">)</span> <span class="kw">throw new</span> <span class="fn">Error</span><span class="pn">(</span><span class="str">"Not logged in"</span><span class="pn">);</span>
@@ -439,7 +439,7 @@
   <span class="pn">});</span>
 <span class="pn">}</span>
 
-<span class="cm">// ── SEND INQUIRY ─────────────────────────────────────</span>
+<span class="cm">// -- SEND INQUIRY ─────────────────────────────────────</span>
 <span class="kw">export async function</span> <span class="fn">sendInquiry</span><span class="pn">(</span><span class="vr">propertyId</span><span class="pn">,</span> <span class="vr">ownerUid</span><span class="pn">,</span> <span class="vr">message</span><span class="pn">) {</span>
   <span class="kw">const</span> <span class="vr">user</span> <span class="pn">=</span> <span class="vr">auth</span><span class="pn">.</span><span class="vr">currentUser</span><span class="pn">;</span>
   <span class="kw">return await</span> <span class="fn">addDoc</span><span class="pn">(</span><span class="fn">collection</span><span class="pn">(</span><span class="vr">db</span><span class="pn">,</span> <span class="str">"inquiries"</span><span class="pn">), {</span>
@@ -462,12 +462,12 @@
       <p>In <span class="ic">estatehub-auth.html</span>, replace the existing <span class="ic">&lt;script&gt;</span> block at the bottom with this:</p>
 
       <div class="code-wrap">
-        <div class="code-header"><span class="code-lang">estatehub-auth.html — bottom script block</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+        <div class="code-header"><span class="code-lang">estatehub-auth.html - bottom script block</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
         <pre><code><span class="cm">&lt;!-- Add this at the bottom of estatehub-auth.html --&gt;</span>
 &lt;<span class="kw">script</span> <span class="vr">type</span>=<span class="str">"module"</span>&gt;
   <span class="kw">import</span> <span class="pn">{</span> <span class="fn">registerUser</span><span class="pn">,</span> <span class="fn">loginUser</span> <span class="pn">}</span> <span class="kw">from</span> <span class="str">"./js/auth.js"</span><span class="pn">;</span>
 
-  <span class="cm">// LOGIN HANDLER — replaces old handleLogin()</span>
+  <span class="cm">// LOGIN HANDLER - replaces old handleLogin()</span>
   <span class="vr">window</span><span class="pn">.</span><span class="fn">handleLogin</span> <span class="pn">=</span> <span class="kw">async</span> <span class="pn">() => {</span>
     <span class="kw">const</span> <span class="vr">email</span> <span class="pn">=</span> <span class="vr">document</span><span class="pn">.</span><span class="fn">getElementById</span><span class="pn">(</span><span class="str">"loginEmail"</span><span class="pn">).</span><span class="vr">value</span><span class="pn">.</span><span class="fn">trim</span><span class="pn">();</span>
     <span class="kw">const</span> <span class="vr">pass</span>  <span class="pn">=</span> <span class="vr">document</span><span class="pn">.</span><span class="fn">getElementById</span><span class="pn">(</span><span class="str">"loginPass"</span><span class="pn">).</span><span class="vr">value</span><span class="pn">;</span>
@@ -480,7 +480,7 @@
     <span class="pn">}</span>
   <span class="pn">};</span>
 
-  <span class="cm">// REGISTER HANDLER — replaces old handleRegister()</span>
+  <span class="cm">// REGISTER HANDLER - replaces old handleRegister()</span>
   <span class="vr">window</span><span class="pn">.</span><span class="fn">handleRegister</span> <span class="pn">=</span> <span class="kw">async</span> <span class="pn">() => {</span>
     <span class="kw">const</span> <span class="vr">name</span>  <span class="pn">=</span> <span class="vr">document</span><span class="pn">.</span><span class="fn">getElementById</span><span class="pn">(</span><span class="str">"fName"</span><span class="pn">).</span><span class="vr">value</span><span class="pn">.</span><span class="fn">trim</span><span class="pn">();</span>
     <span class="kw">const</span> <span class="vr">email</span> <span class="pn">=</span> <span class="vr">document</span><span class="pn">.</span><span class="fn">getElementById</span><span class="pn">(</span><span class="str">"regEmail"</span><span class="pn">).</span><span class="vr">value</span><span class="pn">.</span><span class="fn">trim</span><span class="pn">();</span>
@@ -513,7 +513,7 @@
       </div>
 
       <div class="code-wrap">
-        <div class="code-header"><span class="code-lang">estatehub-listings.html — add before &lt;/body&gt;</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+        <div class="code-header"><span class="code-lang">estatehub-listings.html - add before &lt;/body&gt;</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
         <pre><code>&lt;<span class="kw">script</span> <span class="vr">type</span>=<span class="str">"module"</span>&gt;
   <span class="kw">import</span> <span class="pn">{</span> <span class="fn">getAllListings</span> <span class="pn">}</span> <span class="kw">from</span> <span class="str">"./js/listings.js"</span><span class="pn">;</span>
 
@@ -562,7 +562,7 @@
       </div>
 
       <div class="code-wrap">
-        <div class="code-header"><span class="code-lang">estatehub-dashboard.html — add before &lt;/body&gt;</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+        <div class="code-header"><span class="code-lang">estatehub-dashboard.html - add before &lt;/body&gt;</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
         <pre><code>&lt;<span class="kw">script</span> <span class="vr">type</span>=<span class="str">"module"</span>&gt;
   <span class="kw">import</span> <span class="pn">{</span> <span class="vr">auth</span><span class="pn">,</span> <span class="vr">db</span> <span class="pn">}</span> <span class="kw">from</span> <span class="str">"./js/firebase-config.js"</span><span class="pn">;</span>
   <span class="kw">import</span> <span class="pn">{</span> <span class="fn">onAuthStateChanged</span><span class="pn">,</span> <span class="fn">signOut</span> <span class="pn">}</span> <span class="kw">from</span>
@@ -570,7 +570,7 @@
   <span class="kw">import</span> <span class="pn">{</span> <span class="fn">doc</span><span class="pn">,</span> <span class="fn">getDoc</span><span class="pn">,</span> <span class="fn">collection</span><span class="pn">,</span> <span class="fn">query</span><span class="pn">,</span> <span class="fn">where</span><span class="pn">,</span> <span class="fn">getDocs</span> <span class="pn">}</span> <span class="kw">from</span>
     <span class="str">"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"</span><span class="pn">;</span>
 
-  <span class="cm">// Auth guard — redirect if not logged in</span>
+  <span class="cm">// Auth guard - redirect if not logged in</span>
   <span class="fn">onAuthStateChanged</span><span class="pn">(</span><span class="vr">auth</span><span class="pn">,</span> <span class="kw">async</span> <span class="pn">(</span><span class="vr">user</span><span class="pn">) => {</span>
     <span class="kw">if</span> <span class="pn">(!</span><span class="vr">user</span><span class="pn">) {</span>
       <span class="vr">window</span><span class="pn">.</span><span class="vr">location</span><span class="pn">.</span><span class="vr">href</span> <span class="pn">=</span> <span class="str">"estatehub-auth.html"</span><span class="pn">;</span>
@@ -614,7 +614,7 @@
       </div>
 
       <div class="code-wrap">
-        <div class="code-header"><span class="code-lang">javascript — upload image and get URL</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+        <div class="code-header"><span class="code-lang">javascript - upload image and get URL</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
         <pre><code><span class="cm">// Call this when user picks a photo in the "Post Listing" form</span>
 <span class="kw">import</span> <span class="pn">{</span> <span class="vr">storage</span><span class="pn">,</span> <span class="vr">auth</span> <span class="pn">}</span> <span class="kw">from</span> <span class="str">"./js/firebase-config.js"</span><span class="pn">;</span>
 <span class="kw">import</span> <span class="pn">{</span> <span class="fn">ref</span><span class="pn">,</span> <span class="fn">uploadBytes</span><span class="pn">,</span> <span class="fn">getDownloadURL</span> <span class="pn">}</span> <span class="kw">from</span>
@@ -645,11 +645,11 @@
 
       <div class="callout callout-danger">
         <span class="callout-icon">🚨</span>
-        <div class="callout-body"><strong>Important!</strong> Test mode allows anyone to read/write your database. Before submitting your project, replace the default rules with these — go to <strong>Firestore → Rules</strong> tab and paste:</div>
+        <div class="callout-body"><strong>Important!</strong> Test mode allows anyone to read/write your database. Before submitting your project, replace the default rules with these - go to <strong>Firestore → Rules</strong> tab and paste:</div>
       </div>
 
       <div class="code-wrap">
-        <div class="code-header"><span class="code-lang">firestore.rules — paste in Firebase Console → Firestore → Rules</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+        <div class="code-header"><span class="code-lang">firestore.rules - paste in Firebase Console → Firestore → Rules</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
         <pre><code><span class="kw">rules_version</span> <span class="pn">= </span><span class="str">'2'</span><span class="pn">;</span>
 <span class="kw">service</span> <span class="fn">cloud.firestore</span> <span class="pn">{</span>
   <span class="kw">match</span> <span class="pn">/databases/{database}/documents {</span>
@@ -695,14 +695,14 @@
         <ul class="checklist" id="checklist2">
           <li><span class="check-box" onclick="toggleCheck(this)"></span><span>Install Node.js from <strong>nodejs.org</strong> (LTS version)</span></li>
           <li><span class="check-box" onclick="toggleCheck(this)"></span><span>Open terminal in your project folder and run: <span class="ic">npm install -g firebase-tools</span></span></li>
-          <li><span class="check-box" onclick="toggleCheck(this)"></span><span>Run <span class="ic">firebase login</span> — this opens Google login in your browser</span></li>
-          <li><span class="check-box" onclick="toggleCheck(this)"></span><span>Run <span class="ic">firebase init hosting</span> — select your project, set <span class="ic">public</span> as the directory, answer <strong>No</strong> to single-page app</span></li>
-          <li><span class="check-box" onclick="toggleCheck(this)"></span><span>Run <span class="ic">firebase deploy</span> — done! You'll get a live URL in about 30 seconds</span></li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span><span>Run <span class="ic">firebase login</span> - this opens Google login in your browser</span></li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span><span>Run <span class="ic">firebase init hosting</span> - select your project, set <span class="ic">public</span> as the directory, answer <strong>No</strong> to single-page app</span></li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span><span>Run <span class="ic">firebase deploy</span> - done! You'll get a live URL in about 30 seconds</span></li>
         </ul>
       </div>
 
       <div class="code-wrap">
-        <div class="code-header"><span class="code-lang">terminal commands — run in order</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+        <div class="code-header"><span class="code-lang">terminal commands - run in order</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
         <pre><code><span class="cm"># Install Firebase CLI (only once)</span>
 npm install -g firebase-tools
 
